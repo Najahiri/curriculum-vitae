@@ -1,0 +1,4 @@
+profiles,label_en,label_de,label_it,value_en,value_de,value_it,short_en,short_de,short_it
+all,"Place of birth","Geburtsort","Luogo di nascita","Viterbo, Italy","Viterbo, Italien","Viterbo, Italia",,,
+all,"Date of birth","Geburtsdatum","Data di nascita","07 March 1990","07. März 1990","07 marzo 1990","Born 07.03.1990 in Viterbo","Geb. 07.03.1990 in Viterbo","Nato il 07.03.1990 a Viterbo"
+all,"Nationality","Nationalität","Nazionalità","Italian, C Permit","Italien, Ausweis C","Italiana, Permesso C","Italian citizen, C permit","Italienischer Staatsbürger, Ausweis C","Cittadino italiano, permesso C"

@@ -1,0 +1,3 @@
+typst/data/references.csv filter=git-crypt diff=git-crypt
+typst/cv.pdf filter=git-crypt diff=git-crypt
+typst/out/** filter=git-crypt diff=git-crypt
