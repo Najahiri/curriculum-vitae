@@ -4,6 +4,7 @@
 #   out/data/Dimonte - Lebenslauf.pdf         (de)
 #   out/data/Dimonte - CV.pdf                 (it)
 #   out/dev/…, out/sci/…, out/ops/…           (same names)
+#   out/rse/Dimonte - Curriculum Vitae.pdf    (en only)
 #
 # Usage:  ./build.sh                 all profiles and languages
 #         ./build.sh "dev sci"       only some profiles
@@ -22,7 +23,7 @@ cd "$(dirname "$0")"
 TYPST="${TYPST:-typst}"
 FONTS="${FONTS:-Font}"
 REFERENCES="${REFERENCES:-true}"
-PROFILES="${1:-data dev sci ops}"
+PROFILES="${1:-data dev sci ops rse}"
 LANGS="${2:-en de it}"
 
 case "$REFERENCES" in
@@ -44,6 +45,10 @@ filename() {
 for p in $PROFILES; do
   mkdir -p "$OUT/$p"
   for l in $LANGS; do
+    if [ "$p" = rse ] && [ "$l" != en ]; then
+      echo "skipped rse/$l (English only)"
+      continue
+    fi
     out="$OUT/$p/$(filename "$l")"
     "$TYPST" compile --font-path "$FONTS" --input profile="$p" --input lang="$l" \
       --input references="$REFERENCES" cv.typ "$out"

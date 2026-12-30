@@ -17,7 +17,8 @@ My CV in English, German and Italian, written in [Typst](https://typst.app).
     │   ├── data/           data science profile
     │   ├── dev/            software development profile
     │   ├── sci/            academic profile
-    │   └── ops/            Linux / DevOps / platform profile
+    │   ├── ops/            Linux / DevOps / platform profile
+    │   └── rse/            research software engineering profile (English only)
     └── out-web/            PDFs for the website (references on request), same folders
 ```
 

@@ -14,7 +14,7 @@
   // "en", "de" or "it" (--input lang=…)
   language: sys.inputs.at("lang", default: "en"),
 
-  // "data", "dev", "sci" or "ops": rows tagged `all` always appear, plus the
+  // "data", "dev", "sci", "ops" or "rse": rows tagged `all` always appear, plus the
   // rows tagged with this profile. "*" shows every tagged row (--input profile=…)
   profile: sys.inputs.at("profile", default: "data"),
 
@@ -56,7 +56,9 @@
   header(cfg)
 }
 
-#job-list("projects", "project-points", "projects", cfg)      // (*)
+// `rse` has more than one project, so its section is called "Projects".
+#let projects-title = if cfg.profile == "rse" { "projects-rse" } else { "projects" }
+#job-list("projects", "project-points", projects-title, cfg)  // (*)
 #job-list("jobs", "job-points", "experience", cfg)
 #dated-list("education", "education", cfg)
 #dated-list("training", "further-education", cfg)

@@ -13,8 +13,9 @@ Images/         photo (profile-800.jpg is the light copy used in the PDF)
 
 ```
 ./build.sh                    # out/{data,dev,sci,ops}/Dimonte - {Curriculum Vitae,Lebenslauf,CV}.pdf
+                              # and out/rse/Dimonte - Curriculum Vitae.pdf (English only)
 ./build.sh dev de             # one variant (out/dev/Dimonte - Lebenslauf.pdf)
-REFERENCES=false ./build.sh   # copy for the website, into out-web/{data,dev,sci,ops}/
+REFERENCES=false ./build.sh   # copy for the website, into out-web/{data,dev,sci,ops,rse}/
 typst compile --input profile=dev --input lang=it cv.typ
 typst compile --input cover=true cv.typ          # old full-page cover
 typst compile --input references=false cv.typ    # references "on request"
@@ -36,11 +37,12 @@ Availability (`available` in `cv.typ`): a date prints "Available from <date>",
 Every CSV has a `profiles` column:
 
 - `all` — in every CV
-- `data`, `dev`, `sci`, `ops`, or several like `data sci` — only in those versions
+- `data`, `dev`, `sci`, `ops`, `rse`, or several like `data sci` — only in those versions
 - empty — never shown (replaces commenting a line out)
 
-The four profiles: `data` (data science), `dev` (software development),
-`sci` (academic) and `ops` (Linux / DevOps / platform). What changes between
+The five profiles: `data` (data science), `dev` (software development),
+`sci` (academic), `ops` (Linux / DevOps / platform) and `rse` (research
+software engineering, English only). What changes between
 them: title and summary (`headline.csv`, one row per profile — required), some
 job bullets (`job-points.csv`) and the skills table (`skills.csv`).
 Publications and talks appear as a one-line summary (`research.csv`) in `data`
@@ -56,6 +58,10 @@ and `dev`, and as full lists (`publications.csv`, `talks.csv`) in `sci`.
   Interests (`engagement.csv`);
 - an extra link line in the header (`link_label_*` and `link_*` in
   `headline.csv`).
+
+The `rse` version reuses many `ops` rows, but has its own project entries
+(`infra-rse`, `raglette`) in a section called "Projects" (see `cv.typ`). Its
+own rows are only filled in English; `build.sh` skips the other languages.
 
 A section whose CSV has no rows for the profile is left out (marked `(*)` in
 `cv.typ`).
